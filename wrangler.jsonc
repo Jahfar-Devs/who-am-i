@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "jahfar-portfolio",
+  "name": "me",
   // Personal Cloudflare account. Pinned so a deploy can never land in another account.
   "account_id": "429ef908b3d1bdb887bc8a7f34a02e1d",
   "main": ".open-next/worker.js",
