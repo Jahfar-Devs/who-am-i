@@ -13,7 +13,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
-
 // Makes the D1 and R2 bindings from wrangler.jsonc available to `next dev`.
-initOpenNextCloudflareForDev();
+// Started once here, then awaited by the config so the first requests cannot
+// arrive before the bindings exist.
+const cloudflareReady = initOpenNextCloudflareForDev();
+
+export default async function config(): Promise<NextConfig> {
+  await cloudflareReady;
+  return nextConfig;
+}
