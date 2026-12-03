@@ -43,7 +43,18 @@ export function Providers({
       lenis.current = new Lenis({ autoRaf: true, anchors: true, lerp: 0.09 });
     }
     apply(!readyRef.current);
+    // Going back to the top takes long enough to watch (the mascot runs the whole way).
+    // Registered after Lenis, so this replaces the quick jump its own link handling starts.
+    const toTop = (e: MouseEvent) => {
+      if (!lenis.current || !(e.target as Element | null)?.closest?.('a[href="#top"]')) return;
+      lenis.current.scrollTo(0, {
+        duration: Math.min(3.5, Math.max(1.2, window.scrollY / 3200)),
+        easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),
+      });
+    };
+    window.addEventListener("click", toTop);
     return () => {
+      window.removeEventListener("click", toTop);
       lenis.current?.destroy();
       lenis.current = null;
       document.documentElement.style.overflow = "";

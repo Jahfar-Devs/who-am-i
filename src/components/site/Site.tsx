@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { Content, SectionId } from "@/lib/default-content";
 import { Ambient, ScrollTop } from "./Ambient";
 import { Contact, Footer } from "./Contact";
@@ -10,6 +11,9 @@ import Preloader from "./Preloader";
 import Projects from "./Projects";
 import { Providers } from "./Providers";
 import { About, Credentials, Experience, Marquee, Services, Skills, Stats, Testimonials } from "./Sections";
+
+// The 3D character pulls in three.js, so it loads in its own chunk while the loading screen runs.
+const Mascot = dynamic(() => import("./Mascot"), { ssr: false });
 
 // Sections that carry a numbered "01 / GET /about" label.
 const NUMBERED = new Set(["about", "services", "projects", "experience", "skills", "credentials", "testimonials", "contact"]);
@@ -55,6 +59,7 @@ export default function Site({ content: c }: { content: Content }) {
       </main>
       <Footer data={c.footer} brand={{ text: c.site.logoText, accent: c.site.logoAccent }} />
       <ScrollTop />
+      <Mascot nav={c.nav} />
     </Providers>
   );
 }
