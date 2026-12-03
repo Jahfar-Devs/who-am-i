@@ -16,7 +16,7 @@ Site: http://localhost:3000 · Admin: http://localhost:3000/admin
 
 ## Admin panel
 
-- Sign in with the `ADMIN_PASSWORD` from `.env.local` (copy `.env.example` if the file is missing, then restart).
+- Sign in with the `ADMIN_PASSWORD` from `.env.development.local` (copy `.env.example` if the file is missing, then restart). Keep it out of `.env.local`: the Cloudflare build copies that file into the deployed Worker.
 - Every section is editable: loading screen, hero, stats, tech ticker, about, services, projects, experience, skills, education and awards, testimonials, contact, navigation, theme/SEO and footer.
 - **Section order** reorders the page and shows or hides sections. **Media library** holds uploaded images and PDFs. **Messages** collects contact-form submissions. **Backup and reset** exports, imports or resets all content.
 - Saving updates the live site immediately.

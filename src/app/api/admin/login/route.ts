@@ -12,7 +12,7 @@ import {
 export async function POST(req: Request) {
   if (!adminConfigured()) {
     return Response.json(
-      { error: "Admin is not configured. Set ADMIN_PASSWORD in .env.local and restart." },
+      { error: "Admin is not configured. Set ADMIN_PASSWORD in .env.development.local and restart." },
       { status: 503 },
     );
   }
